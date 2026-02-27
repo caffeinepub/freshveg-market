@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Font Faces ---------- */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* FreshVeg Market — Clean Green Theme */
+    --background: 0.97 0.008 140;
+    --foreground: 0.18 0.04 145;
+
+    --card: 0.99 0.004 140;
+    --card-foreground: 0.18 0.04 145;
+
+    --popover: 0.99 0.004 140;
+    --popover-foreground: 0.18 0.04 145;
+
+    --primary: 0.52 0.17 145;
+    --primary-foreground: 0.98 0.005 140;
+
+    --secondary: 0.90 0.04 145;
+    --secondary-foreground: 0.32 0.1 145;
+
+    --muted: 0.93 0.018 140;
+    --muted-foreground: 0.52 0.04 145;
+
+    --accent: 0.65 0.18 145;
+    --accent-foreground: 0.98 0.005 140;
+
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 0.98 0.005 27;
+
+    --border: 0.88 0.025 140;
+    --input: 0.88 0.025 140;
+    --ring: 0.52 0.17 145;
+
+    --chart-1: 0.55 0.18 145;
+    --chart-2: 0.65 0.15 160;
+    --chart-3: 0.75 0.12 130;
+    --chart-4: 0.45 0.16 155;
+    --chart-5: 0.40 0.14 140;
+
+    --sidebar: 0.97 0.01 140;
+    --sidebar-foreground: 0.18 0.04 145;
+    --sidebar-primary: 0.52 0.17 145;
+    --sidebar-primary-foreground: 0.98 0.005 140;
+    --sidebar-accent: 0.90 0.04 145;
+    --sidebar-accent-foreground: 0.32 0.1 145;
+    --sidebar-border: 0.88 0.025 140;
+    --sidebar-ring: 0.52 0.17 145;
+
+    /* App shell */
+    --app-max-width: 430px;
+    --bottom-nav-height: 64px;
+    --header-height: 56px;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* App shell centering */
+#root {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  background: oklch(0.90 0.03 145);
+}
+
+.app-shell {
+  width: 100%;
+  max-width: var(--app-max-width);
+  min-height: 100dvh;
+  background: oklch(var(--background));
+  position: relative;
+  box-shadow: 0 0 80px oklch(0.3 0.08 145 / 0.15);
+  overflow-x: hidden;
+}
+
+/* Page content with bottom nav spacing */
+.page-content {
+  padding-bottom: calc(var(--bottom-nav-height) + 16px);
+  min-height: 100dvh;
+}
+
+/* Horizontal scroll row */
+.scroll-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--app-max-width);
+  height: var(--bottom-nav-height);
+  background: oklch(var(--card));
+  border-top: 1px solid oklch(var(--border));
+  display: flex;
+  align-items: stretch;
+  z-index: 100;
+  box-shadow: 0 -4px 20px oklch(0.3 0.1 145 / 0.08);
+}
+
+/* WhatsApp FAB */
+.whatsapp-fab {
+  position: fixed;
+  bottom: calc(var(--bottom-nav-height) + 16px);
+  right: 16px;
+  z-index: 99;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+}
+.whatsapp-fab:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px rgba(37, 211, 102, 0.5);
+}
+.whatsapp-fab:active {
+  transform: scale(0.96);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--muted));
+  border-radius: 2px;
+}
+
+/* FAB positioning on desktop */
+@media (min-width: 431px) {
+  .whatsapp-fab {
+    right: calc(50% - 215px + 16px);
+  }
+}
+
+/* Line clamp utilities */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
